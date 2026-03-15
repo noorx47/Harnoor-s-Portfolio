@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harnoor's Music Classes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #7b4397, #dc2430);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "🎵 🎸 🎹 🎺 🎻 🥁 🎵 🎸 🎹 🎺 🎻 🥁 🎵";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      font-size: 18px;
+      letter-spacing: 8px;
+      opacity: 0.25;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 10px 22px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 25px;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #f0c040;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.85;
+      line-height: 1.7;
+    }
+
+    .instruments-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 30px 50px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .instrument-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      width: 150px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .instrument-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .instrument-card .icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .instrument-card span:last-child {
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      padding: 20px 20px 60px;
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      max-width: 750px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .form-header {
+      background: linear-gradient(to right, #7b4397, #dc2430);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .form-body {
+      padding: 35px 40px 40px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group label .required {
+      color: #dc2430;
+      margin-left: 3px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      color: #333;
+      background: #fafafa;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      padding-right: 40px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #7b4397;
+      box-shadow: 0 0 0 3px rgba(123, 67, 151, 0.15);
+      outline: none;
+      background: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: normal;
+      font-size: 0.9rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #444;
+      cursor: pointer;
+      padding: 8px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 25px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: #7b4397;
+    }
+
+    .checkbox-group label:has(input:checked) {
+      border-color: #7b4397;
+      background: rgba(123, 67, 151, 0.08);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(to right, #7b4397, #dc2430);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.2s;
+      letter-spacing: 0.5px;
+      margin-top: 5px;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(123, 67, 151, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ── SUCCESS MESSAGE ── */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 50px 30px;
+    }
+
+    .success-message .checkmark {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    .success-message h3 {
+      font-size: 1.6rem;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .success-message p {
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* ── INFO SECTION ── */
+    .info-section {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 25px;
+      color: white;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .info-card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #f0c040;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 20px;
+      background: rgba(0, 0, 0, 0.35);
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #f0c040;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .form-row { flex-direction: column; gap: 0; }
+      .form-body { padding: 25px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎵 Harnoor's Music Classes</h1>
+    <p>Learn to play, feel the rhythm, express yourself through music</p>
+  </header>
+
+  <nav>
+    <a href="index.html">← Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#enroll">Enroll Now</a>
+    <a href="#contact-info">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="about">
+    <h2>Start Your Musical Journey Today</h2>
+    <p>Whether you're a complete beginner or looking to sharpen your skills, my personalized music classes are designed to help you grow at your own pace. Fill in the form below and I'll get back to you shortly!</p>
+  </section>
+
+  <!-- Instruments -->
+  <div class="instruments-grid">
+    <div class="instrument-card"><span class="icon">🎸</span><span>Guitar</span></div>
+    <div class="instrument-card"><span class="icon">🎹</span><span>Piano</span></div>
+    <div class="instrument-card"><span class="icon">🎻</span><span>Violin</span></div>
+    <div class="instrument-card"><span class="icon">🥁</span><span>Drums</span></div>
+    <div class="instrument-card"><span class="icon">🎺</span><span>Trumpet</span></div>
+    <div class="instrument-card"><span class="icon">🎤</span><span>Vocals</span></div>
+  </div>
+
+  <!-- Enrollment Form -->
+  <section class="form-section" id="enroll">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>🎼 Student Enrollment Form</h2>
+        <p>Fill in your details and I'll reach out to confirm your spot!</p>
+      </div>
+
+      <div class="form-body">
+        <form id="enrollmentForm" onsubmit="handleSubmit(event)">
+
+          <!-- Name row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Arjun" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Sharma" required>
+            </div>
+          </div>
+
+          <!-- Contact row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+49 123 456 7890" required>
+            </div>
+          </div>
+
+          <!-- Age & Experience row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age <span class="required">*</span></label>
+              <input type="number" id="age" name="age" min="5" max="80" placeholder="e.g. 16" required>
+            </div>
+            <div class="form-group">
+              <label for="experience">Experience Level <span class="required">*</span></label>
+              <select id="experience" name="experience" required>
+                <option value="" disabled selected>Select level...</option>
+                <option value="beginner">🌱 Beginner – No experience</option>
+                <option value="elementary">🎵 Elementary – A little experience</option>
+                <option value="intermediate">🎶 Intermediate – Can play basics</option>
+                <option value="advanced">🏆 Advanced – Looking to refine</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Instrument -->
+          <div class="form-group">
+            <label for="instrument">Instrument of Interest <span class="required">*</span></label>
+            <select id="instrument" name="instrument" required>
+              <option value="" disabled selected>Choose an instrument...</option>
+              <option value="guitar">🎸 Guitar</option>
+              <option value="piano">🎹 Piano / Keyboard</option>
+              <option value="violin">🎻 Violin</option>
+              <option value="drums">🥁 Drums / Percussion</option>
+              <option value="trumpet">🎺 Trumpet / Brass</option>
+              <option value="vocals">🎤 Vocals / Singing</option>
+              <option value="other">🎵 Other</option>
+            </select>
+          </div>
+
+          <!-- Preferred Days -->
+          <div class="form-group">
+            <label>Preferred Days <span class="required">*</span></label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="days" value="Monday"> Monday</label>
+              <label><input type="checkbox" name="days" value="Tuesday"> Tuesday</label>
+              <label><input type="checkbox" name="days" value="Wednesday"> Wednesday</label>
+              <label><input type="checkbox" name="days" value="Thursday"> Thursday</label>
+              <label><input type="checkbox" name="days" value="Friday"> Friday</label>
+              <label><input type="checkbox" name="days" value="Saturday"> Saturday</label>
+              <label><input type="checkbox" name="days" value="Sunday"> Sunday</label>
+            </div>
+          </div>
+
+          <!-- Preferred Time -->
+          <div class="form-group">
+            <label for="time">Preferred Class Time <span class="required">*</span></label>
+            <select id="time" name="time" required>
+              <option value="" disabled selected>Select a time slot...</option>
+              <option value="morning">🌅 Morning (9:00 AM – 12:00 PM)</option>
+              <option value="afternoon">☀️ Afternoon (12:00 PM – 4:00 PM)</option>
+              <option value="evening">🌆 Evening (4:00 PM – 7:00 PM)</option>
+              <option value="night">🌙 Night (7:00 PM – 9:00 PM)</option>
+            </select>
+          </div>
+
+          <!-- Class Type -->
+          <div class="form-group">
+            <label for="classType">Class Format <span class="required">*</span></label>
+            <select id="classType" name="classType" required>
+              <option value="" disabled selected>Select format...</option>
+              <option value="one-on-one">👤 One-on-One (Private)</option>
+              <option value="group">👥 Group Class (2–5 students)</option>
+              <option value="online">💻 Online (Video Call)</option>
+            </select>
+          </div>
+
+          <!-- Goals -->
+          <div class="form-group">
+            <label for="goals">Your Goals / Additional Info</label>
+            <textarea id="goals" name="goals" placeholder="Tell me about your musical goals, any specific songs you want to learn, or anything else I should know..."></textarea>
+          </div>
+
+          <!-- How did you hear -->
+          <div class="form-group">
+            <label for="source">How did you find us?</label>
+            <select id="source" name="source">
+              <option value="" disabled selected>Select an option...</option>
+              <option value="portfolio">Harnoor's Portfolio Website</option>
+              <option value="friend">Friend / Family Referral</option>
+              <option value="social">Social Media</option>
+              <option value="google">Google Search</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="submit-btn">🎵 Submit Enrollment Request</button>
+        </form>
+
+        <!-- Success message shown after submit -->
+        <div class="success-message" id="successMsg">
+          <div class="checkmark">🎉</div>
+          <h3>Enrollment Request Received!</h3>
+          <p>Thank you for signing up! Harnoor will review your details and get back to you within <strong>24–48 hours</strong> to confirm your class schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <div class="info-section" id="contact-info">
+    <div class="info-card">
+      <div class="icon">📍</div>
+      <h3>Location</h3>
+      <p>Berlin, Germany<br>Online sessions available worldwide</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📧</div>
+      <h3>Email</h3>
+      <p>harnoor@example.com<br>Response within 24 hours</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🕐</div>
+      <h3>Class Duration</h3>
+      <p>45 min or 60 min sessions<br>Flexible scheduling</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">💰</div>
+      <h3>Pricing</h3>
+      <p>Contact for rates<br>First trial class FREE</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>🎵 Harnoor's Music Classes &nbsp;|&nbsp; <a href="index.html">Back to Portfolio</a> &nbsp;|&nbsp; Berlin, Germany</p>
+  </footer>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      // Basic validation: at least one day must be checked
+      const days = document.querySelectorAll('input[name="days"]:checked');
+      if (days.length === 0) {
+        alert('Please select at least one preferred day.');
+        return;
+      }
+
+      // Hide the form, show success message
+      document.getElementById('enrollmentForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+
+      // Scroll to success message
+      document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+
+</body>
+</html>
